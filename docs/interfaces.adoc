@@ -92,7 +92,7 @@ create one). The *Sites* page and the switcher at the foot of the sidebar change
 [source,console]
 ----
 make app                 # builds target/release/bundle/macos/gitwebsite.app
-make install-app         # copies it to ~/Applications
+make install-app         # copies it to /Applications/myapps
 ----
 
 The UI has: *Content* (filter, edit source with preview, release, create), *Ideas* (a board

@@ -66,7 +66,7 @@ the Tauri CLI (`cargo install tauri-cli --version "^2"`); WordPress import needs
 [source,console]
 ----
 git clone https://github.com/geekychris/gitwebsite && cd gitwebsite
-make install          # gw → ~/.local/bin, Claude skills, gitwebsite.app → ~/Applications
+make install          # gw → ~/.local/bin, Claude skills, gitwebsite.app → /Applications/myapps
 
 gw init ~/sites/notes --title "My notes" --author "Mona Octocat" \
     --pages-repo octocat/octocat.github.io --git

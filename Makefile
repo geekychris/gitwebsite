@@ -5,7 +5,7 @@
 #   make serve      run the UI + REST + preview at http://127.0.0.1:8790/app/
 #   make check      cargo test (+ gw check SITE=… when SITE is set)
 #   make app        build the desktop app bundle
-#   make install    gw → ~/.local/bin, skills → ~/.claude/skills, app → ~/Applications
+#   make install    gw → ~/.local/bin, skills → ~/.claude/skills, app → /Applications/myapps
 #   make docs       render docs/index.adoc to docs/index.html
 
 GW := target/release/gw
@@ -46,11 +46,14 @@ install-gw: gw
 install-skills:
 	scripts/install-skills.sh
 
+# Chris's own Mac apps live in /Applications/myapps (older installs: ~/Applications).
+APPS_DIR ?= /Applications/myapps
+
 install-app: app
-	rm -rf $(HOME)/Applications/gitwebsite.app
-	mkdir -p $(HOME)/Applications
-	cp -R target/release/bundle/macos/gitwebsite.app $(HOME)/Applications/
-	@echo "gitwebsite.app → ~/Applications"
+	rm -rf "$(APPS_DIR)/gitwebsite.app" "$(HOME)/Applications/gitwebsite.app"
+	mkdir -p "$(APPS_DIR)"
+	cp -R target/release/bundle/macos/gitwebsite.app "$(APPS_DIR)/"
+	@echo "gitwebsite.app → $(APPS_DIR)"
 
 docs:
 	asciidoctor -o docs/index.html docs/index.adoc
