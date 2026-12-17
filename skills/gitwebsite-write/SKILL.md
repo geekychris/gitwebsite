@@ -23,7 +23,7 @@ the user reviews before anything is released or published (see `gitwebsite-publi
 | `update` | a dated progress post on a project (`--project slug`) | `content/projects/slug/updates/` | `/projects/slug/u/` |
 | `app` | a publicly running app, shown in the Lab (`--url`) | `content/lab/apps/` | `/lab/apps/slug/` |
 | `playground` | runnable code to edit in the browser (`content/lab/sketches/` for visual sketches, `content/lab/rosetta/` for one program in many languages) | `content/lab/playground/` | `/lab/playground/slug/` |
-| `exploration` | a dated Lab narrative that teaches by running things — live tool views and playgrounds (`:series:` + `:series-order:` for prev/next) | `content/lab/explorations/` | `/lab/explorations/slug/` |
+| `exploration` | a dated Lab narrative that teaches by running things — live tool views and playgrounds  | `content/lab/explorations/` | `/lab/explorations/slug/` |
 | `page` | standalone pages (About) | `content/pages/` | `/slug/` |
 
 Tools vs Lab: `/tools/` is for getting a job done; the Lab (`/lab/`) is for exploring and learning by
@@ -52,6 +52,10 @@ gw new article "Shop photos" --bundle     # directory form, so images sit beside
 
 [`create_content` with kind, title, areas, tags, summary, project, repo, url, body, bundle]
 Then edit the file (or `update_content_source` with the full text from `get_content`).
+
+A family of posts (a multi-part article series, any kind) gets `:series: <name>` and
+`:series-order: <n>` on each part: the page shows a box listing every part and *Previous* / *Next*
+at the end. Give the parts a shared title prefix, e.g. `= cloud-stack, part 2: The agentic pipeline`.
 
 ## 4. AsciiDoc conventions
 

@@ -5,6 +5,7 @@
     <p class="eyebrow">{{ v.kind_label }}{% if v.date_human %} · <time datetime="{{ v.date_iso }}">{{ v.date_human }}</time>{% endif %}</p>
     <h3><a href="{{ v.url }}">{{ v.title }}</a></h3>
     {% if v.project_title and v.kind == "update" %}<p class="card-project">in <a href="{{ v.project_url }}">{{ v.project_title }}</a></p>{% endif %}
+    {% if v.series %}<p class="card-series">{{ v.series }} · part {{ v.series_part }}</p>{% endif %}
     {% if v.summary %}<p>{{ v.summary }}</p>{% endif %}
     {% if v.area_links %}<p class="chips">{% for a in v.area_links %}<a class="chip" href="{{ a.url }}">{{ a.title }}</a>{% endfor %}</p>{% endif %}
   </div>
@@ -62,3 +63,35 @@
 {% endfor %}
 </ul>
 {% endmacro area_tree %}
+
+{# A series (`:series:` on any post): the box under the header lists every part, the current one
+   unlinked; the nav at the end links the previous and next parts. #}
+{% macro series_box(series) %}
+{# Styles travel with the box, so a site whose own site.css replaces the theme's still gets them. #}
+<style>
+.series-box { margin: 0 0 1.6rem; padding: .8rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.series-box .series-head { margin: 0 0 .4rem; font-size: .9rem; color: var(--muted); }
+.series-box ol { margin: 0; padding-left: 1.4rem; }
+.series-box li { margin: .15rem 0; }
+.series-box [aria-current] { font-weight: 600; }
+.series-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 2.4rem 0 0; }
+.series-nav a { display: block; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.series-nav a:hover { border-color: var(--accent); }
+.series-nav small { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.series-nav .next { grid-column: 2; text-align: right; }
+@media (max-width: 560px) { .series-nav { grid-template-columns: 1fr; } .series-nav .next { grid-column: 1; } }
+</style>
+<nav class="series-box" aria-label="{{ series.name }}">
+  <p class="series-head">Part {{ series.part }} of {{ series.count }} in <strong>{{ series.name }}</strong></p>
+  <ol>{% for p in series.parts %}<li>{% if p.current %}<span aria-current="page">{{ p.title }}</span>{% else %}<a href="{{ p.url }}">{{ p.title }}</a>{% endif %}</li>{% endfor %}</ol>
+</nav>
+{% endmacro series_box %}
+
+{% macro series_nav(series) %}
+{% if series.prev or series.next %}
+<nav class="series-nav" aria-label="{{ series.name }}: previous and next">
+  {% if series.prev %}<a class="prev" href="{{ series.prev.url }}" rel="prev"><small>← Previous</small>{{ series.prev.title }}</a>{% endif %}
+  {% if series.next %}<a class="next" href="{{ series.next.url }}" rel="next"><small>Next →</small>{{ series.next.title }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro series_nav %}
