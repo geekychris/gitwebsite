@@ -13,9 +13,11 @@
       {% if item.repo %} · <a href="{{ item.repo }}">source</a>{% endif %}</p>
     {% if item.area_links %}<p class="chips">{% for a in item.area_links %}<a class="chip" href="{{ a.url }}">{{ a.title }}</a>{% endfor %}</p>{% endif %}
   </header>
+  {% if series %}{{ m::series_box(series=series) }}{% endif %}
   {% if item.hero_url and not item.hero_in_body %}<figure class="doc-hero"><img src="{{ item.hero_url | safe }}" alt=""></figure>{% endif %}
   <div class="prose">{{ item.html | safe }}</div>
   {% if item.tags %}<p class="tags">{% for t in item.tags %}<a href="/tags/{{ t | slugify }}/">#{{ t }}</a>{% endfor %}</p>{% endif %}
+  {% if series %}{{ m::series_nav(series=series) }}{% endif %}
 </article>
 {% if related %}
 <section class="wrap block"><h2 class="section-title">Related</h2>

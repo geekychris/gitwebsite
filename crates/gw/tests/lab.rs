@@ -83,7 +83,7 @@ fn exploration_page_tool_views_and_series() {
     assert!(!h.contains("rel=\"next\""));
     let logs = read(&out, "lab/explorations/logs/index.html");
     assert!(logs.contains("href=\"/lab/explorations/replication/\" rel=\"next\"") && !logs.contains("rel=\"prev\""));
-    assert!(!read(&out, "lab/explorations/solo/index.html").contains("class=\"xp-nav\""));
+    assert!(!read(&out, "lab/explorations/solo/index.html").contains("class=\"series-nav\""));
     // tool:: works in any page.
     assert!(read(&out, "articles/a/index.html").contains("<iframe src=\"/tools/units/?bare=1&amp;embed=1\""));
     // Explorations are in the feed, sitemap, search and their areas.
@@ -201,4 +201,34 @@ fn gw_new_exploration() {
     assert!(text.contains("tool::<slug>["));
     let o = std::process::Command::new(env!("CARGO_BIN_EXE_gw")).arg("--site").arg(&root).args(["list", "--kind", "exploration"]).output().unwrap();
     assert!(String::from_utf8_lossy(&o.stdout).contains("lab/explorations/consistency-by-hand"));
+}
+
+#[test]
+fn article_series_box_and_prev_next() {
+    let root = site(
+        "article-series",
+        &[
+            ("pages/home.adoc", "= Home\n\nHello.\n"),
+            ("articles/one.adoc", "= Factory, part 1: the idea\n:date: 2026-12-01\n:series: The factory\n:series-order: 1\n:summary: One.\n\nText.\n"),
+            ("articles/two.adoc", "= Factory, part 2: the pipeline\n:date: 2026-12-02\n:series: The factory\n:series-order: 2\n:summary: Two.\n\nText.\n"),
+            ("articles/three.adoc", "= Factory, part 3: the lab\n:date: 2026-11-01\n:series: The factory\n:series-order: 3\n:summary: Three.\n\nText.\n"),
+            ("articles/alone.adoc", "= Alone\n:date: 2026-12-03\n:summary: No series.\n\nText.\n"),
+        ],
+    );
+    let (out, warnings) = build(&root);
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let two = read(&out, "articles/two/index.html");
+    // The box lists every part in series order; the current one is not a link.
+    let bx = &two[two.find("class=\"series-box\"").expect("box")..];
+    let bx = &bx[..bx.find("</nav>").unwrap()];
+    assert!(bx.contains("Part 2 of 3 in <strong>The factory</strong>"), "{bx}");
+    let (a, b, c) = (bx.find("/articles/one/").unwrap(), bx.find("aria-current=\"page\">Factory, part 2").unwrap(), bx.find("/articles/three/").unwrap());
+    assert!(a < b && b < c, "order follows :series-order:, not date: {bx}");
+    assert!(!bx.contains("href=\"/articles/two/\""));
+    // Previous and next at the end.
+    assert!(two.contains("href=\"/articles/one/\" rel=\"prev\"") && two.contains("href=\"/articles/three/\" rel=\"next\""));
+    assert!(!read(&out, "articles/one/index.html").contains("rel=\"prev\""));
+    assert!(!read(&out, "articles/alone/index.html").contains("series-box"));
+    // Cards name the series and the part.
+    assert!(read(&out, "articles/index.html").contains("The factory · part 2"));
 }

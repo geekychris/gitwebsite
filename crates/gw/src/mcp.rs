@@ -29,7 +29,7 @@ model::media:<key>[Caption, download=true|false] (add_model first, from the Mesh
 [source.playground,javascript] (or python, html, and the other ids in docs/authoring.adoc). Live tool view in any page: \
 tool::<slug>[query=\"example=<preset>\", tab=<tab>, height=520, caption=\"…\"] (slugs, presets and tabs from tools_list). \
 Explorations (:type: exploration, content/lab/explorations/) are Lab narratives built around tool:: views and playgrounds; \
-:series: <name> (+ :series-order: <n>) gives them prev/next. :redirect-from: /old/path/, /older/ on any item writes redirects \
+:series: <name> (+ :series-order: <n>) on any post (article, update, exploration) groups a family of posts: a parts box under the header and prev/next at the end; give the parts a shared title prefix. :redirect-from: /old/path/, /older/ on any item writes redirects \
 from old addresses. :lab: true on a tool page also lists it on the Lab page. New content is always created as a draft.";
 
 fn tools() -> Value {

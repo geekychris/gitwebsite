@@ -19,7 +19,7 @@ to find and edit; delete a copied file to go back to the built-in one.
 | `page.html` | Standing pages
 | `article.html` | Articles and project updates
 | `project.html` | Project pages with their update timeline
-| `app.html`, `playground.html`, `exploration.html` | Lab pages (explorations also get `series`: `name`, `part`, `count`, `prev`, `next`)
+| `app.html`, `playground.html`, `exploration.html` | Lab pages. Any post in a `:series:` (here and in `article.html`) also gets `series`: `name`, `part`, `count`, `prev`, `next` and `parts` (each `url`, `title`, `part`, `current`); the `series_box` and `series_nav` macros in `macros.html` draw them
 | `list.html` | `/articles/`, `/projects/`, tag pages
 | `areas.html`, `area.html` | The area tree and each area
 | `lab.html`, `publications.html`, `404.html` | Their pages
@@ -48,7 +48,7 @@ Item pages add `item`, and listings add `entries`, each an item view with: `id`,
 `hero_url`, `area_links` (path, title, url), `tags`, `project_title`, `project_url`, `repo`,
 `app_url`, `embed`, `featured`, `pinned`, `pin_order`, `reading_minutes`, `html` (the rendered body), `uses_tools` (the
 tools its `tool::` blocks show: slug, title, url), `languages` (its playground languages: id, label), `series` and
-`series_part` (explorations), and `attrs`
+`series_part` (any post with `:series:`), and `attrs`
 (every header attribute, for custom fields).
 
 Extra context: home gets `pinned`, `featured`, `posts` (latest six), `projects`, `apps` — each list

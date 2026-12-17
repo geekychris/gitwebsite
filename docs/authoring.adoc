@@ -43,7 +43,7 @@ All content is AsciiDoc. A post is a header, a blank line, and the body.
 | `:slug:` | Override the URL slug (default: from the file name).
 | `:works-with:` | Tools: other tools this one is used together with, each with a reason — see <<works-with>>.
 | `:lab:` | Tools: `true` also lists the tool on the Lab page, under *Notebooks and sandboxes in Tools* (it stays at `/tools/<slug>/`).
-| `:series:` | Explorations: the series this one belongs to; its page links the previous and next part. `:series-order:` (a number) orders the parts; otherwise by date.
+| `:series:` | Any post (article, project update, exploration): the series this one belongs to. Its page shows a box under the header listing every part (*Part 2 of 7 in …*), with *Previous* and *Next* at the end, and its cards name the series and part. `:series-order:` (a number) orders the parts; otherwise by date. Give the parts a shared title prefix (e.g. _cloud-stack, part 2: …_) so they read as a family in lists and feeds.
 | `:redirect-from:` | Earlier addresses of this page, comma-separated (`/articles/old-name/, /old.html`) — see <<redirects>>.
 |===
 
@@ -227,8 +227,8 @@ done. The Lab page has these sections, in order (an empty one is left out):
 An exploration is a narrative that teaches by running things: a question, live tool views and
 playgrounds to try, and what the results show. It is dated (`:date:` is required), appears in the
 feed, the sitemap, search and its areas, and its page shows *Lab · Exploration*, the reading time,
-the tools it uses (from its `tool::` blocks, linked), and — with `:series:` — *Previous* and *Next*
-within the series.
+the tools it uses (from its `tool::` blocks, linked), and — with `:series:` — the series box and *Previous* /
+*Next* (as for any post in a series).
 
 [source,asciidoc]
 ----

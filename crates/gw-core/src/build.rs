@@ -80,7 +80,7 @@ struct View {
     uses_tools: Vec<ToolLink>,
     /// The languages of the page's playground blocks, in order of appearance.
     languages: Vec<Lang>,
-    /// Explorations: `:series:` and this page's place in it (1-based; 0 outside a series).
+    /// `:series:` (any post kind) and this page's place in it (1-based; 0 outside a series).
     series: String,
     series_part: usize,
 }
@@ -462,9 +462,10 @@ pub fn build(site: &Site, opts: &BuildOptions) -> Result<BuildReport> {
         out
     };
 
-    // Explorations in a `:series:`: ordered by `:series-order:`, then date, then title.
+    // Posts in a `:series:` (articles, project updates, explorations — any kind with the attribute):
+    // ordered by `:series-order:`, then date, then title.
     let mut series: BTreeMap<String, Vec<&Item>> = BTreeMap::new();
-    for it in items.iter().filter(|i| i.kind == Kind::Exploration && !i.unlisted) {
+    for it in items.iter().filter(|i| !i.unlisted) {
         if let Some(s) = it.attrs.get("series").map(|s| s.trim()).filter(|s| !s.is_empty()) {
             series.entry(s.to_string()).or_default().push(it);
         }
@@ -649,10 +650,16 @@ pub fn build(site: &Site, opts: &BuildOptions) -> Result<BuildReport> {
         c.insert("explorations", &explorations);
         if let Some((name, list, i)) = series_of(it) {
             let link = |x: &&Item| serde_json::json!({"url": x.url, "title": x.title});
+            let parts: Vec<serde_json::Value> = list
+                .iter()
+                .enumerate()
+                .map(|(j, x)| serde_json::json!({"url": x.url, "title": x.title, "part": j + 1, "current": j == i}))
+                .collect();
             c.insert("series", &serde_json::json!({
                 "name": name, "part": i + 1, "count": list.len(),
                 "prev": i.checked_sub(1).and_then(|j| list.get(j)).map(link),
                 "next": list.get(i + 1).map(link),
+                "parts": parts,
             }));
         }
         if it.kind == Kind::Project {

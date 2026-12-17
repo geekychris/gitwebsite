@@ -237,3 +237,5 @@ img { max-width: 100%; height: auto; }
 .model-figure.model-static img { border-radius: var(--radius); }
 .model-missing { padding: .8rem 1rem; border: 1px dashed var(--accent); border-radius: var(--radius); color: var(--accent-ink); }
 @media (max-width: 640px) { .model-figure model-viewer { height: var(--model-h, 62vh); max-height: 26rem; } }
+
+.card .card-series { font-size: .82rem; color: var(--faint); margin: 0 0 .45rem; }

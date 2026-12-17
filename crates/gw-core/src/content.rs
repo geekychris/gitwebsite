@@ -20,7 +20,7 @@
 //! :pinned: 1               // home page: pinned at the top (optional number orders the pins)
 //! :works-with: graph: plots the fitted curve; units: converts the inputs   // tools only
 //! :lab: true                // tools: listed on the Lab page too
-//! :series: Consistency      // explorations: prev/next within the series (`:series-order: 2` orders it)
+//! :series: Consistency      // any post: a parts box and prev/next within the series (`:series-order: 2` orders it)
 //! :redirect-from: /old/path/, /older/   // old addresses that send readers here
 //! ```
 //!
