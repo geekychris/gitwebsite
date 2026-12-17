@@ -12,7 +12,7 @@ tauri-cli`).
 git clone https://github.com/geekychris/gitwebsite && cd gitwebsite
 make install-gw        # gw → ~/.local/bin (put ~/.local/bin on your PATH)
 make install-skills    # Claude Code skills → ~/.claude/skills (optional)
-make install-app       # gitwebsite.app → ~/Applications (macOS, optional)
+make install-app       # gitwebsite.app → /Applications/myapps (macOS, optional)
 ----
 
 == Create a site
