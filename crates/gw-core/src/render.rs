@@ -98,7 +98,9 @@ impl Renderer {
             .collect();
         let input = serde_json::to_string(&jobs)?;
         let mut child = Command::new(&self.ruby)
-            .args(["-e", SCRIPT])
+            // UTF-8 whatever the locale: an app started from Finder has no LANG, and Ruby would
+            // read the JSON on stdin as US-ASCII and fail on the first non-ASCII character.
+            .args(["-E", "UTF-8:UTF-8", "-e", SCRIPT])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
